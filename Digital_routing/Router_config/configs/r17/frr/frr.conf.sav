@@ -1,0 +1,36 @@
+frr version 8.4_git
+frr defaults traditional
+hostname r17
+log syslog informational
+no ipv6 forwarding
+service integrated-vtysh-config
+!
+interface eth1
+ ip address 10.1.0.1/24
+exit
+!
+interface eth2
+ ip address 10.2.0.1/24
+exit
+!
+interface eth3
+ ip address 10.3.0.1/24
+exit
+!
+interface eth4
+ ip address 10.4.0.1/24
+exit
+!
+interface eth5
+ ip address 10.17.0.2/24
+exit
+!
+router ospf
+ ospf router-id 1.1.1.17
+ network 10.1.0.0/24 area 1
+ network 10.2.0.0/24 area 2
+ network 10.3.0.0/24 area 3
+ network 10.4.0.0/24 area 4
+ network 10.17.0.0/24 area 0
+exit
+!

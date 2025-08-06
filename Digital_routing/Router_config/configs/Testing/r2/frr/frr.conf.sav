@@ -1,0 +1,25 @@
+frr version 8.4_git
+frr defaults traditional
+hostname r2
+no ipv6 forwarding
+service integrated-vtysh-config
+!
+interface eth0
+ ip address 192.1.2.1/24
+exit
+!
+interface eth1
+ ip address 192.1.4.1/24
+exit
+!
+interface eth2
+ ip address 192.1.5.1/24
+exit
+!
+router ospf
+ ospf router-id 1.1.1.2
+ network 192.1.2.0/24 area 1
+ network 192.1.4.0/24 area 1
+ network 192.1.5.0/24 area 0
+exit
+!
